@@ -183,14 +183,14 @@ static TOOL_DEFS: &[ToolDef] = &[
     ToolDef {
         id: "service_config_apply",
         name: "Service Config Apply",
-        description: "Apply a previously staged proposal and run that service role's reload command (if any). Only works with a valid, still-pending proposal_id — cannot apply arbitrary content directly. Requires explicit go-ahead from Gabriel in the requesting conversation before calling this, even with a valid proposal_id — see /data/instructions.md approval policy. Arguments: proposal_id (string, required).",
+        description: "Apply a previously staged proposal and run that service role's reload command (if any). Only works with a valid, still-pending proposal_id — cannot apply arbitrary content directly. Requires explicit go-ahead from Akinus21 in the requesting conversation before calling this, even with a valid proposal_id — see /data/instructions.md approval policy. Arguments: proposal_id (string, required).",
         tags: &["config", "apply"],
         requires_binary: "docker",
     },
     ToolDef {
         id: "update_instructions",
         name: "Update Instructions",
-        description: "Append a learned note to the human-editable instructions file at /data/instructions.md and to persisted memory. Use this to record something learned that should persist and guide future actions — a corrected path, a policy clarification Gabriel gave, etc. Arguments: note (string, required).",
+        description: "Append a learned note to the human-editable instructions file at /data/instructions.md and to persisted memory. Use this to record something learned that should persist and guide future actions — a corrected path, a policy clarification Akinus21 gave, etc. Arguments: note (string, required).",
         tags: &["memory", "instructions"],
         requires_binary: "docker",
     },
@@ -328,7 +328,7 @@ is for policy and learned notes, not raw facts.
 - service_config_apply requires a proposal_id from service_config_propose
   in the same session — the agent already refuses to apply without one.
 - Do not run service_config_apply without an explicit go-ahead from
-  Gabriel in the conversation that requested it, even if a proposal_id
+  Akinus21 in the conversation that requested it, even if a proposal_id
   is valid. State the proposal is ready and wait for confirmation.
 - compose_restart, docker_logs, docker_ps, network_diagnose, and
   service_config_read may be called freely — no approval needed, these
@@ -572,7 +572,7 @@ role: {role}
 --- PROPOSED ---
 {}
 
-Review both, get Gabriel's explicit go-ahead per /data/instructions.md approval policy, then call service_config_apply with this proposal_id.",
+Review both, get Akinus21's explicit go-ahead per /data/instructions.md approval policy, then call service_config_apply with this proposal_id.",
                     current.output, proposed
                 ),
             }
